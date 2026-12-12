@@ -65,6 +65,25 @@ Everything in this archive reports version **6.4**, followed by the CPU it was b
 release's new classes, `usbaudio2.usbclass` and `bthci.usbclass`, by itself, and saving makes
 them load at every start.
 
+## This build: CaffeineOS fork, `caffeine8`
+
+Built from the Neptune 6.4 release (tag `v6.4`, `f53fcd7`), with the changes below on top. The
+`$VER` strings end in `caffeine8`. Two changes from the earlier `caffeine7` build are now part of
+6.4 itself and are no longer carried here: class names without a path are found in
+`DEVS:USBClasses/` (upstream PR #33), and a stick is no longer mounted twice after a hub port
+power cycle (mounter 2.1).
+
+* **The ROM start picks the USB controller from the Emu68 device tree**: `xhci.device` on a
+  Raspberry Pi 4 or CM4, `dwc2usb.device` on the Pi 3 family.
+* **USBEject ejects one drive from a Shell or a Directory Opus filetype** (`USBEject DEVICE=...`).
+  Before the eject it closes the drive's Directory Opus windows. If one of them is busy, the eject
+  is not attempted.
+* **USBEject's requesters are centred** on the screen.
+
+### Tested
+
+Not tested yet. This section is filled in from the test logs once the tests have run.
+
 ## USB Audio devices: a new class
 
 * **New class, `usbaudio2.usbclass`:** audio interfaces, DACs and headsets built to USB Audio
