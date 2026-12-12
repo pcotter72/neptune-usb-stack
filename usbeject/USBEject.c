@@ -612,10 +612,10 @@ static APTR DeviceForUnit(ULONG unit, STRPTR name, ULONG namelen)
    The eject takes every DOS device on every unit of the USB device, so every
    one of them is named: the usbscsi.device units of the device, and the
    virtual drives on usbscsivd.device (unit = parent unit * 10 + slot, mounter
-   vdrive.h VDRIVE_PARENT). A unit whose interface binding is not the device
-   (the other LUNs of a card reader, see "One-shot eject") cannot be matched,
-   so listers there stay open and the eject then names their volume as in
-   use.
+   vdrive/vdrive.h VDRIVE_PARENT). A unit whose interface binding is not the
+   device (the other LUNs of a card reader, see "One-shot eject") cannot be
+   matched, so listers there stay open and the eject then names their volume
+   as in use.
    Only CloseListers' result 5 (a lister is busy, nothing closed) stops the
    eject. Anything else goes on to the eject, which refuses if a lock is still
    held: 1 done (also: nothing to close, names unknown, or an older Directory
@@ -629,7 +629,7 @@ static APTR DeviceForUnit(ULONG unit, STRPTR name, ULONG namelen)
 #define DOPUS_PORTMAX     99   /* the range Directory Opus names its ports from */
 #define DOPUS_RC_BUSY     5    /* CloseListers: a lister on one of the drives is busy, nothing closed */
 #define DOPUS_MAXDRIVES   24
-#define VDRIVE_SLOTS      10                        /* mounter vdrive.h */
+#define VDRIVE_SLOTS      10                        /* mounter vdrive/vdrive.h */
 
 /* TRUE if the BSTR names 'want' (lower case), ignoring case and a closing NUL
    that the length may count (measured 15 for massstorage's own mounts) */
