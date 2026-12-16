@@ -5,6 +5,21 @@ Everything in this archive reports version **6.5**, followed by the CPU it was b
 **Upgrading from 6.4:** run the installer and restart the Amiga. If your Kickstart ROM has
 Neptune in it, build the ROM again with this release.
 
+## This build: CaffeineOS fork, `caffeine9`
+
+Built from the Neptune 6.5 release (tag `v6.5`, `13f76a5c`), with the changes of `caffeine8` (listed
+under Neptune 6.4 below) and one more on top. The `$VER` strings end in `caffeine9`.
+
+* **A safe eject ends the filesystem of a FAT drive.** `fat95` does not end while it is inhibited,
+  and Neptune inhibits it for the eject, so one `fat95` process stayed in memory after every
+  eject until the next restart.
+
+### Tested
+
+The eject fix was tested on Neptune 6.4, on an Amiga 500 with a PiStorm (Emu68), AmigaOS 3.9, with
+the USB stack loaded from disk: no process left after 5 of 5 ejects, one left after 1 of 1 without
+the fix. This build on Neptune 6.5 is not tested yet.
+
 ## Bug fixes
 
 * **USB sound adapters play again after they have been asleep.** With power saving on, an adapter
